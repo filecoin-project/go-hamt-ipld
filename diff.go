@@ -151,7 +151,7 @@ func diffNode(ctx context.Context, pre, cur *Node, depth int) ([]*Change, error)
 			pointer := cur.getPointer(byte(cur.indexForBitPos(idx)))
 
 			if pointer.isShard() {
-				child, err := pointer.loadChild(ctx, pre.store, pre.bitWidth, pre.hash)
+				child, err := pointer.loadChild(ctx, cur.store, cur.bitWidth, cur.hash)
 				if err != nil {
 					return nil, err
 				}
